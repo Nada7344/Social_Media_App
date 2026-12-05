@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.validation = void 0;
+exports.GQLValidation = exports.validation = void 0;
 const domain_exception_js_1 = require("../common/exceptions/domain.exception.js");
 const validation = (schema) => {
     return (req, res, next) => {
@@ -31,3 +31,15 @@ const validation = (schema) => {
     };
 };
 exports.validation = validation;
+const GQLValidation = async (schema, args) => {
+    const validationResult = schema.safeParse(args);
+    if (!validationResult.success) {
+        throw (0, domain_exception_js_1.MapGraphQLError)(new domain_exception_js_1.BadRequestException("Validation Error", {
+            issues: validationResult.error.issues.map(issue => {
+                return { message: issue.message, path: issue.path };
+            })
+        }));
+    }
+    return true;
+};
+exports.GQLValidation = GQLValidation;

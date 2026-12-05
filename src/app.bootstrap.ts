@@ -1,6 +1,6 @@
 import express from 'express'
 import type { Express, Request, Response, NextFunction } from 'express'
-import { authRouter, schema } from './modules/index';
+import { authRouter, realtimeGateway, schema } from './modules/index';
 import { globalErrorHandler } from './middleware/error.middleware';
 import { connectDB } from './DB/connection.db.js';
 import { PORT } from './config/config.js';
@@ -15,6 +15,8 @@ import { notificationService } from './common/services/notification.service.js';
 import { postRouter } from './modules/post/index.js';
 import { createHandler } from "graphql-http/lib/use/express"
 import { authentecation } from './middleware/authentication.middleware.js';
+import  { Server as httpServerType } from 'http';
+
 
  
 const s3WriteStream = promisify(pipeline)
@@ -70,10 +72,13 @@ const bootstrap = async () => {
     await connectRedis()
     await redisService.connect()
 
-    app.listen(PORT, () => {
+   const httpServer :httpServerType = app.listen(PORT, () => {
         console.log(`Server is running on port ${PORT}✌️`);
+   })
+    //socket.io
+  await realtimeGateway.intializeIo(httpServer)
 
-    })
+    
 
 }
 

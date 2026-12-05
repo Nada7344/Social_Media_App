@@ -61,8 +61,10 @@ const bootstrap = async () => {
     await (0, connection_db_js_1.connectDB)();
     await (0, redis_connection_db_js_1.connectRedis)();
     await redis_service_js_1.redisService.connect();
-    app.listen(config_js_1.PORT, () => {
+    const httpServer = app.listen(config_js_1.PORT, () => {
         console.log(`Server is running on port ${config_js_1.PORT}✌️`);
     });
+    //socket.io
+    await index_1.realtimeGateway.intializeIo(httpServer);
 };
 exports.default = bootstrap;

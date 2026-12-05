@@ -112,7 +112,7 @@ export class TokenService {
     async decodeToken({
         token,
         tokenType = TokenTypeEnum.ACCESS,
-    }: { token: string, tokenType: TokenTypeEnum }):Promise<{user :HydratedDocument<IUser>,decoded:JwtPayload}> {
+    }: { token: string, tokenType?: TokenTypeEnum }):Promise<{user :HydratedDocument<IUser>,decoded:JwtPayload}> {
 
         const decoded = jwt.decode(token) as JwtPayload;
         if (!decoded.aud?.length) {

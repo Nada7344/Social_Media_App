@@ -13,7 +13,8 @@ import { fileFieldValidation } from '../../common/utils/multer/validation.multer
 
 const router: RouterType = Router();
 
-router.get('/', authentecation(),
+router.get('/',
+  authentecation(),
  authorization(endpoint.profile),
  async (req: Request, res: Response, next: NextFunction) => {
     const data = await userService.profile(req.user)

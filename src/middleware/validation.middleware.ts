@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express'
-import { BadRequestException } from '../common/exceptions/domain.exception.js';
+import { BadRequestException, MapGraphQLError } from '../common/exceptions/domain.exception.js';
 import { ZodError, ZodType } from 'zod';
 
 type keyRequestType = keyof Request
@@ -43,4 +43,16 @@ export const validation = (schema: ValidatinSchemaType) => {
         }
         next();
     }
+}
+export const GQLValidation = async <T>(schema: ZodType ,args:T):Promise<Boolean> => {
+   const validationResult = schema.safeParse(args)
+            if (!validationResult.success) {
+                throw MapGraphQLError(new BadRequestException("Validation Error", {
+                     issues: validationResult.error.issues.map(issue => {
+                        return { message: issue.message, path: issue.path }
+                    })
+                })
+            )
+    }
+    return true
 }

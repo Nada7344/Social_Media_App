@@ -1,4 +1,5 @@
 import * as UserGQLTypes from './user.types.gql'
+import * as UserGQLArgs from './user.args.gql'
 import { userResolver, UserResolver } from "./user.resolver.js"
 export class UserGQLSchema {
 
@@ -10,6 +11,7 @@ export class UserGQLSchema {
         return {
             profile: {
                 type: UserGQLTypes.profile,
+                args:UserGQLArgs.userProfile,
                 resolve: (parent:unknown,args:any ,context:any) => {
                     return this.userResolver.profile(parent,args ,context)
                 }

@@ -1,7 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ForbiddenException = exports.UnauthorizedException = exports.NotFoundException = exports.ConflictException = exports.BadRequestException = void 0;
+exports.ForbiddenException = exports.UnauthorizedException = exports.NotFoundException = exports.ConflictException = exports.BadRequestException = exports.MapGraphQLError = void 0;
+const graphql_1 = require("graphql");
 const application_exception_js_1 = require("./application.exception.js");
+const MapGraphQLError = (error) => {
+    throw new graphql_1.GraphQLError(error.message || 'internalServerError', {
+        extensions: {
+            statusCode: error.statusCode || 500,
+            cause: error.cause
+        }
+    });
+};
+exports.MapGraphQLError = MapGraphQLError;
 class BadRequestException extends application_exception_js_1.ApplicationException {
     constructor(message = "Bad Request", cause) {
         super(message, 400, cause);

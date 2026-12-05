@@ -9,16 +9,22 @@ const security_enum_js_1 = require("../../common/enums/security.enum.js");
 const s3_service_js_1 = require("../../common/services/s3.service.js");
 const multer_enum_js_1 = require("../../common/enums/multer.enum.js");
 const domain_exception_js_1 = require("../../common/exceptions/domain.exception.js");
+const repository_1 = require("../../DB/repository");
+const comment_repository_1 = require("../../DB/repository/comment.repository");
 class UserService {
-    userRepository;
     redis;
-    tokenService;
     s3;
+    tokenService;
+    userRepository;
+    postRepository;
+    commentRepository;
     constructor() {
-        this.userRepository = new user_repository_js_1.UserRepository();
         this.redis = redis_service_js_1.redisService;
-        this.tokenService = new token_service_js_1.TokenService();
         this.s3 = s3_service_js_1.s3Service;
+        this.tokenService = new token_service_js_1.TokenService();
+        this.userRepository = new user_repository_js_1.UserRepository();
+        this.postRepository = new repository_1.PostRepository();
+        this.commentRepository = new comment_repository_1.CommentRepository();
     }
     async profileImage(user, file) {
         const oldPic = user.profileImage;
@@ -77,10 +83,14 @@ class UserService {
         return status;
     }
     ;
+    //Dashboard
+    async dashboard() {
+        await Promise.all([]);
+    }
     async rotateToken(user, { jti, iat }, issuer) {
-        //   if (((iat as number )+ ACCESS_TOKEN_EXPIRES_IN) * 1000 >= Date.now() + 30000) {
-        //     throw new ConflictException("Current access token is still valid " );
-        //   }
+        if ((iat + config_js_1.ACCESS_TOKEN_EXPIRES_IN) * 1000 >= Date.now() + 30000) {
+            throw new domain_exception_js_1.ConflictException("Current access token is still valid ");
+        }
         await this.tokenService.createRevokeToken({
             userId: user._id,
             jti,

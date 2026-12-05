@@ -1,0 +1,5 @@
+node_modules
+.env
+.env.*
+
+social-media-app-4d94c-firebase-adminsdk-fbsvc-8957c725d9.json

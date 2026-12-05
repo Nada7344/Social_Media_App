@@ -35,6 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.userGQLSchema = exports.UserGQLSchema = void 0;
 const UserGQLTypes = __importStar(require("./user.types.gql"));
+const UserGQLArgs = __importStar(require("./user.args.gql"));
 const user_resolver_js_1 = require("./user.resolver.js");
 class UserGQLSchema {
     userResolver;
@@ -45,6 +46,7 @@ class UserGQLSchema {
         return {
             profile: {
                 type: UserGQLTypes.profile,
+                args: UserGQLArgs.userProfile,
                 resolve: (parent, args, context) => {
                     return this.userResolver.profile(parent, args, context);
                 }

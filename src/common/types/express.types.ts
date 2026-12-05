@@ -1,6 +1,7 @@
 import { JwtPayload } from "jsonwebtoken";
 import { IUser } from "../interfaces/user.interface.js";
 import { HydratedDocument } from "mongoose";
+import { Socket } from "socket.io";
 
 
 declare module "express-serve-static-core"{
@@ -13,4 +14,8 @@ declare module "express-serve-static-core"{
 export interface IAuthUser{
     user :HydratedDocument<IUser>;
     decoded:JwtPayload
+}
+
+export interface IAuthSocket extends Socket{
+    data:IAuthUser
 }
